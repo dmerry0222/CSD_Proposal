@@ -16,7 +16,7 @@ window.COURSES = {
     "cost": "$87,500",
     "costFrom": "cost100",
     "instruction": "Career Staff (5); faculty & staff; local alumni(?)",
-    "tagline": "Research and evaluate academic and career pathways at Suffolk, and develop a concrete plan for continued exploration and growth.",
+    "tagline": "Students explore potential career pathways through self-assessment, conversations with faculty, peers, and professionals, and evidence-based career research. Their investigations may extend broadly across disciplines or deeply within an established field of interest. Students develop foundational skills for communicating their emerging qualifications, and synthesize their learning into a Career Exploration Plan that identifies promising directions and actionable, measurable next steps. ",
     "description": "Through guided self-assessment, exploration of Suffolk's academic opportunities, and evidence-based career research, students investigate how their interests and experiences might shape their academic and professional directions. Students may explore broadly across disciplines or examine possibilities more deeply within an established field of interest. They engage with faculty and professionals, evaluate labor-market information, and develop foundational skills for communicating their emerging qualifications. Attention is also given to how financial and personal circumstances influence educational and career decisions. Students synthesize their learning into a **Career Exploration Plan** that identifies promising directions, outstanding questions, and actionable next steps. The course establishes a foundation for more focused professional preparation in CE-200.",
     "learningOutcomes": [
       "Analyze how their interests, strengths, and experiences inform their developing academic and career directions.",
@@ -98,7 +98,7 @@ window.COURSES = {
     "costOffset": 35000,
     "instruction": "Career Staff (10); department faculty, especially those who also teach the internship course, if desired",
     "timing": "Preferred Sophomore fall or spring, with Junior year available; explore possibility of online summer sections",
-    "tagline": "Evaluate and pursue professional opportunities, strengthen application skills, and create a concrete plan to secure and succeed in a work-based learning experience.",
+    "tagline": "Students practice critical career management skills such as targeted job searches and applications, leveraging professional networks in one’s search, and preparing to interview with confidence. They will also discuss how to navigate common workplace challenges and to meet or excede expectations on the job. Students develop a cumulative Career Navigation Plan that establishes concrete steps toward securing and making the most of a WBL experience.",
     "description": "Building on CE-100, this course prepares students to **pursue, secure, and succeed in** an internship or other qualifying work-based learning experience. Students assess their professional readiness and investigate specific opportunities, identifying gaps between their current qualifications and employer expectations. They strengthen their application and interviewing skills, develop targeted professional materials, and put networking strategies into practice. Students also examine workplace expectations and strategies for learning effectively from professional experiences. The course culminates in an individualized **Career Navigation Plan** that builds on earlier exploration, prioritizes realistic work-based learning opportunities, and establishes concrete steps toward securing and making the most of an experience.",
     "learningOutcomes": [
       "Assess their professional readiness, identify barriers to pursuing opportunities, and take targeted actions to address them.",
@@ -204,7 +204,14 @@ window.COURSES = {
       "Assess and grade those assignments."
     ],
     "timing": "Typically summer after sophomore year through summer after junior year; flexible from sophomore spring through senior year.",
-    "tagline": "Substantive, supervised work, such as an internship, faculty-led research, qualifying on-campus employment, or an approved project with a current employer.",
+    "tagline": "Substantive, supervised work, such as an internship, faculty-led research, or qualifying on-campus employment",
+    "card_bullets": [
+      "**Real Work**: extends academic learning and career preparation",
+      "**Meaningful Time**: at least 120 hours",
+      "**Professional Supervision**: ongoing feedback from a qualified professional",
+      "**Expanded Network**: engage longitudinally with 2+ new professionals",
+      "**Integrated Learning**: student is supported to connect the experience to future academic and career development"
+    ],
     "description_heading": "Description",
     "description": "While it is sometimes useful shorthand to refer to this as \"the internship requirement,\" it is important to clarify that work-based learning encompasses a broader range of experiences that provide students with opportunities to apply their knowledge and skills in real-world settings. To create a consistent definition of work-based learning that distinguishes it from other (very valuable!) forms of experiential education, the SGE committee posited five criteria, which have been reviewed and revised based on faculty feedback.",
     "criteria_heading": "5 Qualifying Criteria of Work-Based Learning Experiences",
