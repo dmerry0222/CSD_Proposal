@@ -225,7 +225,7 @@
   /* landing page */
   .home-inner{padding-top:42px;padding-bottom:26px;min-height:100%;display:flex;flex-direction:column;container-type:inline-size;container-name:home;}
   .home-main > p:last-child{margin-bottom:0;}
-  .home-sub2{margin:16px 0 12px;font-size:1.0625rem;font-weight:600;letter-spacing:.01em;color:var(--navy);}
+  .home-sub2{margin:16px 0 12px;font-size:1.375rem;font-weight:600;letter-spacing:.01em;color:var(--navy);}
   .home-main{padding-bottom:14px;border-bottom:1px solid var(--rule);}   /* thin line sits under the paragraphs only, not under the stat block */
   .home-grid + .msx{margin-top:14px;}
   .home-foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--rule);font-size:.75rem;line-height:1.45;color:#A3A3A3;text-align:right;}
@@ -247,7 +247,7 @@
     margin:0 0 14px;
   }
   .home-rule{width:64px;height:3px;background:var(--gold);border:0;margin:0 0 30px;}
-  .home-lead{font-size:1.0625rem;line-height:var(--lh-body);margin:0 0 18px;}
+  .home-lead{font-size:1rem;line-height:var(--lh-body);margin:0 0 18px;}
   .home-explore{font-size:1.5rem;font-weight:600;color:var(--navy);line-height:1.3;margin:36px 0 12px;padding-top:28px;border-top:1px solid var(--rule);}
   .home-list{margin:0 0 22px;}
   .home-list dt{font-weight:600;color:var(--navy);margin:14px 0 2px;}
@@ -259,32 +259,31 @@
   p .home-link:hover{color:var(--sky-link);text-decoration-thickness:2px;}
   /* landing page: tagline, darker body text, and the stat band between the paragraphs */
   /* two columns: text and CTA on the left, the statistics stacked in their own column on the right (a long stack never pushes the CTA) */
-  .home-grid{--tag:clamp(1.5rem,3vw,2.1875rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(375px,510px);justify-content:stretch;column-gap:clamp(28px,3vw,44px);align-items:start;}
+  .home-grid{--tag:clamp(1.25rem,2.1vw,1.75rem);display:grid;grid-template-columns:minmax(0,1fr) clamp(360px,38%,560px);justify-content:stretch;column-gap:clamp(28px,3vw,44px);align-items:stretch;}
   .home-tagline{font-size:var(--tag);line-height:1.2;font-weight:600;letter-spacing:-.018em;color:var(--navy);margin:0 0 26px;text-wrap:balance;}
   .home-lead,.home-main > p:not(.home-tagline){color:#3B3B3B;}
   /* line length of the paragraphs: the first one wraps after "prospective" */
-  .home-main > p:not(.home-tagline){max-width:none;}
+  .home-main > p:not(.home-tagline){max-width:none;font-size:1rem;line-height:var(--lh-body);}
   .home-grid .stats-wrap{
-    display:grid;grid-template-columns:minmax(0,1fr);row-gap:10px;
-    margin:0;padding:18px 20px 20px;background:var(--tint-02);border:1px solid var(--rule);border-radius:0;   /* top lines up with the top of the tagline */
+    display:grid;grid-template-columns:minmax(0,1fr);row-gap:10px;align-content:start;
+    margin:0;padding:9px 20px 10px;background:var(--tint-02);border:1px solid var(--rule);border-radius:0;   /* top lines up with the top of the tagline */
   }
   .home-grid .stats{display:contents;}
-  .home-grid .stats-title{margin:0;font-size:1.1875rem;font-weight:500;line-height:1.3;color:var(--navy);text-wrap:balance;}
+  .home-grid .stats-title{margin:0;font-size:1.0625rem;font-weight:500;line-height:1.3;color:var(--navy);text-wrap:balance;}
   .home-grid .stat{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:start;border-top:3px solid var(--accent);padding:12px 0 0;}
   .home-grid .stat{--accent:var(--sky);}
-  .home-grid .stat-n{font-size:2.25rem;line-height:.95;}
-  .home-grid .stat-t{font-size:.9rem;line-height:1.4;}
-  .home-grid .stat-sub{font-size:.8125rem;margin-top:4px;}
+  .home-grid .stat-n{font-size:1.75rem;line-height:.95;}
+  .home-grid .stat-t{font-size:.8125rem;line-height:1.4;}
+  .home-grid .stat-sub{font-size:.75rem;margin-top:4px;}
   /* when the text and the stat column no longer fit side by side, the statistics move between the two paragraphs */
-  @container home (max-width:940px){
-    .home-grid{grid-template-columns:minmax(0,40rem);row-gap:0;}
-    .home-main{display:contents;}
-    .home-main > .home-tagline{order:1;}
-    .home-main > .home-lead{order:2;}
-    .home-grid .stats-wrap{order:3;margin:14px 0 28px;}
-    .home-main > p:not(.home-tagline):not(.home-lead){order:4;}
-    .home-main > .home-cta{order:5;}
-  }
+  /* the .stack class is set by a script (end of the main script): grid narrower than 800px, or the tagline wrapping onto a 3rd line */
+  .home-grid.stack{grid-template-columns:minmax(0,40rem);row-gap:0;}
+  .home-grid.stack .home-main{display:contents;}
+  .home-grid.stack .home-main > .home-tagline{order:1;}
+  .home-grid.stack .home-main > .home-lead{order:2;}
+  .home-grid.stack .stats-wrap{order:3;margin:14px 0 28px;}
+  .home-grid.stack .home-main > p:not(.home-tagline):not(.home-lead){order:4;}
+  .home-grid.stack .home-main > .home-cta{order:5;}
   .home-grid .stats-wrap,.home-grid .stat-t,.home-grid .stat-sub{text-wrap:pretty;hyphens:none;}
   /* ---------- four milestones (native module) ---------- */
   .msx{
@@ -616,6 +615,63 @@
   .cstc-sum-v{font-size:2.25rem;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums;}
   .cstc-sum-k{margin-top:4px;font-size:.8125rem;font-weight:500;}
   @media (max-width:900px){ .cstc-grid{grid-template-columns:1fr;} .cstc-sum{grid-column:1;} }
+  /* interactive cost model above the cards */
+  .cm{margin:0 0 28px;background:var(--bg);padding:0 0 18px;}
+  .cm h3{margin:0 0 4px;font-size:1.25rem;font-weight:600;color:var(--navy);}
+  .cm-sub{margin:0 0 16px;font-size:.9375rem;color:var(--body);}
+  .cm-top{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:.9375rem;}
+  .cm table{width:100%;border-collapse:collapse;font-size:.9375rem;font-variant-numeric:tabular-nums;}
+  .cm th{font-size:.8125rem;font-weight:600;color:var(--body);text-align:right;padding:6px 10px;border-bottom:2px solid var(--navy);}
+  .cm th:first-child,.cm td:first-child{text-align:left;}
+  .cm td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--rule);}
+  .cm td.cm-name{font-weight:600;color:var(--navy);}
+  .cm tr.cm-total td{border-bottom:0;font-weight:600;color:var(--navy);}
+  .cm tr.cm-total td.cm-big{font-size:1.5rem;}
+  .cm input{width:5.5em;font:inherit;font-variant-numeric:tabular-nums;text-align:right;padding:4px 8px;border:1px solid #8a94a6;border-radius:3px;background:#fff;color:var(--navy);}
+  .cm input:focus{outline:2px solid var(--teal);outline-offset:1px;}
+  .cm td > input{margin-right:-9px;}
+  .cm td > input[id^="cm-g"]{width:3.5em;}
+  .cm input[type=number]{-moz-appearance:textfield;appearance:textfield;}
+  .cm input[type=number]::-webkit-outer-spin-button,.cm input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+  .cm td:first-child{position:relative;padding-left:18px;}
+  .cm th:first-child{padding-left:18px;}
+  .cm td:first-child::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:5px;background:var(--teal);z-index:2;}
+  .cm tr.cm-gs td:first-child::before{bottom:-1px;}
+  .cm tr.cm-gm td:first-child::before{top:-1px;bottom:-1px;}
+  .cm tr.cm-ge td:first-child::before{top:-1px;}
+  .cm tr.cm-total td:first-child::before{display:none;}
+  .cm tr.cm-gm td,.cm tr.cm-ge td,.cm tr.cm-gm td.cm-name,.cm tr.cm-ge td.cm-name{color:#6b7488;background:#f4f5f7;}
+  .cm tr.cm-gm td.cm-name,.cm tr.cm-ge td.cm-name{font-weight:400;}
+  .cm td.cm-muted-note{text-align:right;font-style:italic;}
+  .cm table:not(.cm-ph) th:nth-child(5),.cm table:not(.cm-ph) td:nth-child(5){text-align:center;}
+  .cm .cm-inl{display:inline-block;text-align:center;}
+  .cm .cm-sub2{display:block;font-size:.75rem;font-weight:400;color:#6b7488;font-variant-numeric:tabular-nums;}
+  .cm tr.cm-total td{vertical-align:top;}
+  .cm .cstc-tip::after{white-space:pre-line;width:340px;}
+  .cm .cm-def .cm-tt{display:none;position:absolute;left:0;font-style:normal;color:#fff;top:calc(100% + 2px);z-index:20;background:var(--navy);color:#fff;font-size:.75rem;font-weight:400;line-height:1.45;text-align:left;padding:10px 12px;box-shadow:0 2px 8px rgba(0,0,0,.25);width:max-content;max-width:min(92vw,640px);white-space:normal;}
+    .cm .cm-def:hover .cm-tt{display:block;}
+  .cm .cm-nrow{display:flex;justify-content:space-between;align-items:center;gap:14px;}
+  .cm .cm-def{position:relative;display:inline-block;text-align:left;font-style:normal;font-size:.75rem;line-height:1.35;color:#6b7488;}
+  .cm .cm-reset{display:none;align-items:center;gap:4px;font:inherit;font-size:.75rem;line-height:1.35;color:#6b7488;background:none;border:0;padding:0;cursor:pointer;text-align:left;}
+  .cm .cm-reset:hover,.cm .cm-reset:focus-visible{color:var(--navy);text-decoration:underline;}
+  .cm .cm-def:has(.cm-tt){cursor:help;border-bottom:1px dotted #6b7488;}
+    .cm .cm-ttb{display:flex;gap:22px;align-items:flex-start;}
+    .cm .cm-ttg{display:grid;column-gap:10px;row-gap:1px;font-variant-numeric:tabular-nums;}
+    .cm .cm-ttg span{text-align:right;}
+    .cm .cm-ttg .l{text-align:left;} .cm .cm-ttg .h{font-weight:600;border-bottom:1px solid rgba(255,255,255,.4);margin-bottom:2px;} .cm .cm-ttg .y{font-weight:600;}
+    .cm .cm-ttt{margin-top:8px;font-weight:600;text-align:right;}
+
+  .cm-ph-h{margin:26px 0 4px;font-size:1.0625rem;font-weight:600;color:var(--navy);}
+  .cm table.cm-ph{margin-top:44px;}
+  .cm table.cm-ph td:first-child{padding-left:10px;}
+  .cm table.cm-ph th:first-child{padding-left:10px;}
+  .cm table.cm-ph td:first-child::before{display:none;}
+  .cm table.cm-ph th .cm-sub2{font-weight:400;}
+  .cm table.cm-ph tr.cm-total td{border-top:2px solid var(--navy);font-size:1.125rem;}
+  .cm .cm-money{display:inline-flex;align-items:center;gap:2px;}
+  .cm .cm-unit{color:var(--body);font-size:.8125rem;margin-left:4px;}
+  .cm-note{margin:10px 0 0;font-size:.8125rem;color:var(--body);}
+  @media (max-width:900px){ .cm{overflow-x:auto;} .cm table{min-width:680px;} }
   hr.planner-rule{border:0;border-top:1px solid var(--rule);margin:56px 0 48px;}
   #h-wbl-planner{margin-top:0;}
   .sankey-frame{display:block;width:100%;height:560px;border:0;}
@@ -635,6 +691,10 @@
   .crit-wrap .crit td.c-desc{width:42%;color:#1a1a1a;}
   .crit-wrap .crit td.c-ver{width:39%;background:var(--tint-02);border-left:1px solid var(--tint-08);font-size:.8125rem;}
   .crit-wrap .crit b{font-weight:600;color:var(--navy);}
+  #panel-every .crit-wrap{margin:22px 36px 26px;}   /* tabbed in on both sides, a bit narrower than the text */
+  #panel-every .crit-wrap .crit{border-top:2px solid rgba(21,40,75,.3);border-bottom:2px solid rgba(21,40,75,.3);}   /* lighter rule on top, mirrored underneath */
+  #panel-every .crit-wrap .crit thead{display:none;}   /* no header row on this page */
+  #panel-every .crit-wrap .crit td.c-desc{width:auto;}   /* two-column version: description takes the rest */
   .crit-wrap .crit .hrs{white-space:nowrap;box-shadow:inset 0 -3px 0 rgba(231,171,42,.5);}
   @media (max-width:820px){
     .crit-wrap .crit,.crit-wrap .crit tbody,.crit-wrap .crit tr,.crit-wrap .crit td{display:block;width:100% !important;}
@@ -758,6 +818,39 @@
   .wcallout p{font-size:.9375rem;line-height:var(--lh-body);}
   h5.wh2{font-size:1rem;font-weight:600;color:var(--navy);margin:22px 0 10px;}
   .wexp li{margin-bottom:3px;}
+  /* "For every student?!" page: main section headings stand well above the subheadings beneath them */
+  #panel-every h3.sub{font-size:1.75rem;line-height:1.25;letter-spacing:-.01em;margin:64px 0 16px;padding-top:36px;border-top:3px solid var(--navy);}
+  #panel-every h3.sub:first-of-type{margin-top:0;padding-top:0;border-top:0;}
+  #panel-every .wsec h4.wh{font-size:1.0625rem;}
+  /* row of four jump buttons under the opening paragraphs, centered as a group */
+  .ev-jumps{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:26px 0 8px;}
+  .ev-jump{display:inline-block;padding:9px 16px;font-size:.875rem;font-weight:600;line-height:1.2;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--sky);border-radius:4px;cursor:pointer;transition:background-color .15s;}
+  .ev-jump:hover{background:var(--sky);}
+  /* small "^ Top" at the bottom right of each section */
+  .ev-top-row{text-align:right;margin:14px 0 0;}
+  .ev-top{font-size:.8125rem;font-weight:600;color:var(--sky-link);text-decoration:none;cursor:pointer;}
+  .ev-top:hover{text-decoration:underline;}
+  .ev-jump:focus-visible{outline:2px solid var(--sky);outline-offset:2px;}
+  #panel-every .wsec{padding-top:0;}   /* the generic section adds 38px of top padding; drop it here */
+  #panel-every .wsec > h4.wh:first-child{margin-top:0;}   /* the first subheading sits close under the paragraph that introduces it */
+  /* expandable bullets on the "For every student?!" page: the bold lead line is the button, the rest opens beneath it */
+  .ev-accs{margin:6px 0 18px;border-top:1px solid var(--rule);}
+  .ev-acc{border-bottom:1px solid var(--rule);}
+  .ev-acc > summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:12px;padding:11px 8px 11px 4px;font-weight:600;color:var(--navy);line-height:1.4;transition:background-color .15s;}
+  .ev-acc > summary::-webkit-details-marker{display:none;}
+  .ev-acc > summary::before{content:"";flex:0 0 auto;width:7px;height:7px;margin:0 3px 2px 6px;border-right:2px solid var(--sky);border-bottom:2px solid var(--sky);transform:rotate(-45deg);transition:transform .2s;}
+  .ev-acc > summary:hover{background:var(--tint-02);}
+  .ev-acc > summary:focus-visible{outline:2px solid var(--sky);outline-offset:-2px;}
+  .ev-acc[open] > summary::before{transform:rotate(45deg);}
+  .ev-acc[open] > summary{background:var(--tint-02);}
+  .ev-acc > p{margin:0;padding:4px 12px 16px 33px;background:var(--tint-02);}
+  .ev-acc-body{padding:4px 12px 14px 33px;background:var(--tint-02);}
+  .ev-acc-body p{margin:0 0 8px;}
+  .ev-acc-body ol{margin:0;padding-left:20px;}
+  .ev-acc-body li{margin:0 0 6px;}
+  /* course heading: name in the site sans, timing beside it in a serif italic */
+  .ev-course-h .ev-timing{display:inline-block;margin-left:12px;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;font-size:.9375rem;color:#6B6B6B;letter-spacing:0;}
+  .ev-course + .ev-course{margin-top:8px;}
   .wlist{margin:0 0 14px;padding-left:22px;}
   .wlist li{margin:0 0 3px;}
   .wlist-spaced li{margin-top:12px;}
@@ -1457,6 +1550,9 @@
       <li class="nav-gap">
         <button class="nav-link nc-wbl" data-panel="wbl">Work-Based Learning</button>
       </li>
+      <li>
+        <button class="nav-link" data-panel="every">&quot;For <u>every</u> student?!&quot;</button>
+      </li>
       <li hidden>
         <button class="nav-link" data-panel="stories">Student Stories</button>
       </li>
@@ -1464,9 +1560,9 @@
         <button class="nav-link" data-panel="faculty">Faculty Roles &amp; Resources</button>
       </li>
       <li>
-        <button class="nav-link" data-panel="howwork">Cost and Logistics</button>
+        <button class="nav-link" data-panel="howwork">Annual Cost Model</button>
       </li>
-      <li>
+      <li style="display:none">
         <button class="nav-link" data-panel="faq">FAQ</button>
       </li>
       <li>
@@ -1478,7 +1574,7 @@
     </ul>
 
     <div class="menu-bottom">
-    <div class="menu-foot">Proposal Draft, October 2026</div>
+    <div class="menu-foot">Proposal Draft, November 2026</div>
     </div>
   </nav>
 
@@ -1494,7 +1590,6 @@
         <div class="home-grid">
           <div class="home-main">
             <p class="home-tagline">An outcome this consequential<br>requires an intentional curriculum.</p>
-        <p class="home-lead">Career preparation and postgraduation opportunities are <button type="button" class="home-link" data-panel="urgency">central considerations</button> for prospective students and families. At Suffolk, our entering students overwhelmingly identify career advancement, relevant employment, and internship experience as priorities for their college education.</p>
 
 
 
@@ -1522,7 +1617,7 @@
           </figure>
         </div>
 
-        <h3 class="home-sub2">CS&amp;D Requirement Overview</h3>
+        <h2 class="home-sub2">CS&amp;D Requirement Overview</h2>
         <div class="msx cp-nested" id="msx">
           <!-- Optional link bars, currently hidden. To restore, delete this comment wrapper.
             <button type="button" class="msx-bar msx-bar-top" data-go="milestones">Four sequential milestones, each building the foundation for success in the next</button>
@@ -1765,7 +1860,7 @@
   /* Optional label bar above the first two cards. To restore, delete the comment markers.
   var grp=document.createElement("div");
   grp.className="msx-group";
-  grp.innerHTML="<span>Two connected one-credit courses</span>";
+  grp.innerHTML="<span>Two connected 1-credit courses</span>";
   prog.appendChild(grp);
   */
   STAGES.forEach(function(s,i){
@@ -2312,6 +2407,58 @@
     else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
   });
 })();
+
+/* "For every student?!" page: only one expandable bullet is open at a time (or none) */
+document.addEventListener("toggle",function(e){
+  var d=e.target;
+  if(!d.classList||!d.classList.contains("ev-acc")||!d.open) return;
+  document.querySelectorAll("#panel-every .ev-acc[open]").forEach(function(o){ if(o!==d) o.open=false; });
+},true);
+
+/* "For every student?!" page: CE-100 and CE-200 blocks are built from courses.js (name, timing, description, learning outcomes) */
+(function(){
+  function esc(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function md(t){ return esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>"); }
+  function build(){
+    var C=window.COURSES; if(!C) return;
+    document.querySelectorAll(".ev-course").forEach(function(box){
+      var k=box.dataset.course, c=C[k]; if(!c) return;
+      var h='<h4 class="wh ev-course-h">'+esc(k)+': '+esc(c.name)+(c.timing?'<span class="ev-timing">'+esc(c.timing)+'</span>':'')+'</h4>'+
+            '<p>'+md(c.description)+'</p>';
+      if(c.learningOutcomes&&c.learningOutcomes.length){
+        h+='<div class="ev-accs"><details class="ev-acc"><summary>Learning Outcomes</summary><div class="ev-acc-body"><p>Upon successful completion of this course, students will be able to:</p><ol>'+
+           c.learningOutcomes.map(function(o){ return '<li>'+md(o)+'</li>'; }).join('')+'</ol></div></details></div>';
+      }
+      box.innerHTML=h;
+    });
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",build); else build();
+})();
+
+/* "For every student?!" page: the "^ Top" links scroll that page back to its start */
+document.addEventListener("click",function(e){
+  var t=e.target.closest&&e.target.closest(".ev-top");
+  if(!t) return;
+  e.preventDefault();
+  var p=document.getElementById("panel-every");
+  if(p) p.scrollTo({top:0,behavior:"smooth"});
+});
+
+/* landing page: stack the stat block between the paragraphs when the grid is narrow or the tagline wraps to 3+ lines */
+(function(){
+  var grid=document.querySelector(".home-grid"), tag=grid && grid.querySelector(".home-tagline");
+  if(!grid||!tag) return;
+  function check(){
+    if(!grid.clientWidth) return;                 /* panel hidden */
+    grid.classList.remove("stack");               /* measure in the side-by-side layout */
+    var lh=parseFloat(getComputedStyle(tag).lineHeight)||tag.offsetHeight;
+    var lines=Math.round(tag.clientHeight/lh);
+    if(grid.clientWidth<800 || lines>2) grid.classList.add("stack");
+  }
+  if(window.ResizeObserver) new ResizeObserver(check).observe(grid); else window.addEventListener("resize",check);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(check);
+  check();
+})();
 </script>
 
         <footer class="home-foot"><sup>1</sup> Entering Student Survey, OIRA, Summer&nbsp;2026. n&nbsp;=&nbsp;556&ndash;561.</footer>
@@ -2730,7 +2877,7 @@
         </div></details>
 
         <h3 class="sub" id="ov-3">Operational details and open decisions</h3>
-        <p><b>Ready to portray as the core proposed design:</b> two one-credit courses; broad exploratory CE-100; coordinated industry-aligned and generalist CE-200; 13 illustrative assignments including v1.0 and v2.0; documented student learning, professional engagement, and readiness to pursue qualifying WBL.</p>
+        <p><b>Ready to portray as the core proposed design:</b> two 1-credit courses; broad exploratory CE-100; coordinated industry-aligned and generalist CE-200; 13 illustrative assignments including v1.0 and v2.0; documented student learning, professional engagement, and readiness to pursue qualifying WBL.</p>
         <p><b>Specified as preferred proposals rather than final determinations:</b> required event and conversation counts and allowable equivalents; CE-100 size and alternating-week instruction; CE-200 section families, capacity, and scheduling; rubrics and pass thresholds; the Career Education academic unit's formal authority; credit impacts and treatment of existing CAS-201; shared Career Plan technology; details of department participation; governance rules for transfer and equivalency.</p>
         <p><b>Guardrails:</b> No student's grade depends on securing an employer offer, having an influential network at entry, selecting a particular major, paying for professional membership, or revealing private hardship. Student work can be revisited and revised. Reasonable equivalent ways to participate in professional or departmental engagement are maintained where access requires flexibility.</p>
         <p><b>A note on workload.</b> Each illustrative assignment can bundle several small tasks and reuse outputs from prior assignments. This page describes the learning architecture, not 13 independent essays or 13 additional event visits. The learning products should be structured, concise, and cumulative. Faculty and instructional design review should calibrate the actual hours of work, event access, feedback capacity, and scoring requirements before final adoption. Student stories on this site are fictional, and any technology workflows described in them are illustrative future capabilities, not assurances of current Suffolk systems.</p>
@@ -2810,7 +2957,7 @@
         <h4 class="wh" style="margin-top: 40px;">Common Requirements Across WBL Experiences</h4>
         <p>Instructors and courses will, of course, have additional assignments and expectations appropriate to their disciplines, but all experiences/courses that satisfy the Shared Gen Ed Work-Based Learning requirement will incorporate a set of common requirements:</p>
         <ul class="wlist">
-                    <li><b>'Suitable' performance assessment:</b> Students and supervisors complete the NACE Ready competency assessment through Suitable, allowing students to compare their self-assessments with supervisor feedback. Departments may also incorporate additional questions relevant to their fields.</li>
+                    <li><b>NACE-Ready performance assessment:</b> Students and supervisors complete the NACE Ready competency assessment through our Suitable, allowing students to compare their self-assessments with supervisor feedback. Departments may also incorporate additional questions relevant to their fields.</li>
           
                     <li><b>Updated professional materials:</b> Students revise their resumes and relevant professional profiles or portfolios to reflect the experience and skills developed.</li>
           
@@ -2825,11 +2972,11 @@
         <h3 class="sub" id="w-courses">Courses</h3>
         <section class="wsec" id="sec-w-courses">
   
-        <p style="margin-bottom: 0;">Registering students for an academic course during their experiences would:</p>
+        <p style="margin-bottom: 0;">Registering students for an academic course during their work-based learning experiences (whether credit-bearing or non-credit): </p>
         <ul class="plain" style="margin-bottom: 0;">
-          <li>create a consistent framework for academic oversight, assessment, and degree-audit tracking</li>
-          <li>support international students' work authorization processes</li>
-          <li>provide a mechanism to compensate faculty facilitating the academic learning component of WBL</li>
+          <li>creates a consistent framework for academic oversight, assessment, and degree-audit tracking</li>
+          <li>supports international students' work authorization processes</li>
+          <li>provides a mechanism to compensate faculty facilitating the academic learning component of WBL</li>
         </ul>
 
         <div class="wcallout" style="margin-top: 12px; margin-left: 0px; padding-top: 12px; padding-bottom: 0px; padding-left: 12px;">
@@ -2844,9 +2991,26 @@
           
                     <li><b>SEED Clinics:</b> including SEED-380: Consulting Clinic, SEED-382: Marketing and Communications, SEED-383: Accounting Clinic, SEED-381: Resource Acquisition Clinic, SEED-384: Design Clinic, SEED-386: Legal Clinic
 </li>
- <li><b>CE-300: Work-Based Learning Seminar:</b> A 0-credit course, administered by the Career Center and instructed by interested faculty, Career Center staff, and other qualified professionals. This course would alleviate the pressure felt by Departments and faculty to ensure their students complete the Shared Gen Ed WBL requirement through a course within their Department or major.</li>
-
         </ul>
+
+        <hr style="border:0;border-top:1px solid #d0d5dd;margin:28px 0 0;">
+        <p style="margin-top: 20px;">For any WBL experience that does not fall into one of the courses above, a centralized 0-credit option can provide the structure, support, and requirement-satisfying signal on students' degree audits:</p>
+
+        <h4 class="wh" style="margin-top: 24px;">CE-300: Work-Based Learning Seminar</h4>
+        <p>CE-300 provides a flexible, scalable course structure for students completing approved internships or other work-based learning. It is designed to create opportunities for instructor engagement with students’ work-based learning without requiring departments to assume the administrative burden of supporting every student's experience. It ensures consistent oversight for students while preserving departmental internship courses and other established WBL pathways.</p>
+
+        <div style="margin-left: 24px;">
+        <h5 class="wh2" style="font-size:0.9375rem;margin:20px 0 6px;">Structure and Enrollment</h5>
+        <p>Students will submit an experience for approval by designated staff in the Career Center prior to the start of their intended WBL term. If approved, the student will be registered for CE-300 for the following/relevant term.</p>
+        <p>One large Workday section of CE-300 will house all registered students until a specified point prior to the start of the term, when the enrollees are divided into sections of 20-25 based on major and work placement. These sections may then be assigned to field-relevant instructors when possible.</p>
+
+        <h5 class="wh2" style="font-size:0.9375rem;margin:20px 0 6px;">Instruction, Support, and Compensation</h5>
+        <p>Suffolk faculty are welcomed and encouraged to teach CE-300, alongside qualified Career Center staff, other University staff, and potentially alumni or external adjunct instructors, subject to University approval. Assignments are supplemental and based on enrollment and instructional needs.</p>
+        <p>The Career Center coordinates approval of students’ experiences, enrollment, common course materials, performance evaluation tools, employer support, and escalation of workplace concerns. The Center also serves as the primary point of contact for students with urgent concerns requiring timely attention.</p>
+        <p>CE-300 instructors provide academic guidance, student support, and assessment rather than managing placements. Responsibilities include leading an initial synchronous online orientation (offered at two or more times to accommodate students’ schedules), meeting individually with each student (typically via Zoom) near the midpoint of their experience, responding to questions or concerns within two business days, and assessing final requirements, including student and supervisor performance evaluations, an updated résumé, and a reflection and updated Career Plan v3.0. Students are directed to the Career Center for concerns requiring more immediate attention.</p>
+        <p>Sections will have a target enrollment of 20-25 students. Instructors will be compensated at $100 per student ($2,000-$2,500 per section), with a floor of 15 students/$1500.</p>
+        <p>All assignments are supplemental and based on enrollment and instructional needs.</p>
+        </div>
 
         </section>
 
@@ -2856,9 +3020,97 @@
     <!-- HOW THE WORK GETS DONE -->
     <section class="panel" id="panel-howwork" tabindex="-1">
       <div class="panel-inner">
-        <h2 class="sec-title">Cost and Logistics</h2>
-        <p class="sec-standfirst">More information about course sections for WBL, curriculum revision and assessment, and WBL petition processes will be available shortly.</p>
+        <h2 class="sec-title">Annual Cost Model</h2>
 
+        <div class="cm" id="costModel">
+          <p class="cm-sub">Adjust enrollment, section size, and instructor compensation to see projected new spending per fiscal year.</p>
+          <div class="cm-top"><label for="cm-total"><b>Students per class year:</b></label> <input type="number" min="0" step="1" id="cm-total" value="1000" aria-label="cm-total"></div>
+          <table>
+            <thead><tr><th>Course</th><th>Students/yr</th><th>Section size</th><th>Sections/yr</th><th>CEDS in-load sections</th><th>Rate</th><th>New cost</th></tr></thead>
+            <tbody>
+              <tr><td class="cm-name">CE-100: Career Exploration</td><td id="cm-s1"></td><td><input type="number" min="0" step="1" id="cm-g1" value="25" aria-label="cm-g1"></td><td id="cm-h1"></td><td id="cm-i1">12</td><td><span class="cm-money">$<input type="number" min="0" step="1" id="cm-j1" value="2500"></span><span class="cm-unit">/section</span></td><td id="cm-l1"></td></tr>
+              <tr><td class="cm-name">CE-200: Career Navigation</td><td id="cm-s2"></td><td><input type="number" min="0" step="1" id="cm-g2" value="25" aria-label="cm-g2"></td><td id="cm-h2"></td><td id="cm-i2">20</td><td><span class="cm-money">$<input type="number" min="0" step="1" id="cm-j2" value="2500"></span><span class="cm-unit">/section</span></td><td id="cm-l2"></td></tr>
+              <tr class="cm-gs"><td class="cm-name">CE-300: WBL Seminar</td><td id="cm-s3"></td><td><input type="number" min="0" step="1" id="cm-g3" value="25" aria-label="cm-g3"></td><td id="cm-h3"></td><td><span class="cm-inl"><span id="cm-i3">3</span><span class="cm-sub2" id="cm-i3s"></span></span></td><td><span class="cm-money">$<input type="number" min="0" step="1" id="cm-j3" value="100"></span><span class="cm-unit">/student</span></td><td id="cm-l3"></td></tr>
+              <tr class="cm-gm"><td class="cm-name">SEED clinics</td><td><input type="number" min="0" step="1" id="cm-s4" value="137" aria-label="cm-s4"></td><td colspan="5" class="cm-muted-note"><div class="cm-nrow"><span class="cm-def">(Defaults based on<br>AY26/27 enrollments)</span><span>No incremental cost</span></div></td></tr>
+              <tr class="cm-gm"><td class="cm-name">Faculty-led research</td><td><input type="number" min="0" step="1" id="cm-s5" value="0" aria-label="cm-s5"></td><td colspan="5" class="cm-muted-note"><div class="cm-nrow"><span class="cm-def">(No enrollment data)</span><span>Instructor rates are unknown and vary wildly</span></div></td></tr>
+              <tr class="cm-ge"><td class="cm-name">Departmental for&#8209;credit WBL</td><td><input type="number" min="0" step="1" id="cm-s6" value="332" aria-label="cm-s6"></td><td colspan="5" class="cm-muted-note"><div class="cm-nrow"><span class="cm-def">(Defaults based on<br>2026 enrollments)</span><span>Instructor rates are unknown and vary wildly</span></div></td></tr>
+              <tr class="cm-ge"><td class="cm-name">Departmental 0&#8209;credit WBL</td><td><input type="number" min="0" step="1" id="cm-s7" value="114" aria-label="cm-s7"></td><td colspan="5" class="cm-muted-note"><div class="cm-nrow"><span class="cm-def">(Defaults based on<br>2026 enrollments)</span><span>Instructor rates are unknown and vary wildly</span></div></td></tr>
+            </tbody>
+          </table>
+          <table class="cm-ph">
+            <thead><tr><th></th><th>FY28<span class="cm-sub2">FL27&ndash;SM28</span></th><th>FY29<span class="cm-sub2">FL28&ndash;SM29</span></th><th>FY30<span class="cm-sub2">FL29&ndash;SM30</span></th><th>FY31 (full)<span class="cm-sub2">FL30&ndash;SM31</span></th></tr></thead>
+            <tbody>
+              <tr><td class="cm-name">CE-100: Career Exploration</td><td data-ph="0,1"></td><td data-ph="1,1"></td><td data-ph="2,1"></td><td data-ph="3,1"></td></tr>
+              <tr><td class="cm-name">CE-200: Career Navigation</td><td data-ph="0,2"></td><td data-ph="1,2"></td><td data-ph="2,2"></td><td data-ph="3,2"></td></tr>
+              <tr><td class="cm-name">CE-300: WBL Seminar</td><td data-ph="0,3"></td><td data-ph="1,3"></td><td data-ph="2,3"></td><td data-ph="3,3"></td></tr>
+              <tr class="cm-total"><td>Total new spending</td><td data-ph="0,t"></td><td data-ph="1,t"></td><td data-ph="2,t"></td><td data-ph="3,t"></td></tr>
+            </tbody>
+          </table>
+          <p class="cm-note"><span class="cstc-tip" tabindex="0" data-tip="The Fall 2027 entering class is the first required cohort. For modeling’s sake, fiscal years include Fall-Spring-Summer costs and the model assumes the same class size every year.&#10;&#10;CE-100: 100% in the first spring&#10;&#10;CE-200&#10;5% in the first summer&#10;30% sophomore fall&#10;30% sophomore spring&#10;5% second summer&#10;20% junior fall&#10;10% junior spring&#10;&#10;WBL&#10;5% sophomore spring&#10;30% summer&#10;15% junior fall&#10;15% junior spring&#10;30% second summer&#10;5% senior fall">Assumed timing</span></p>
+        </div>
+        <script>
+        (function(){
+          var $=function(i){return document.getElementById(i);};
+          var inI={1:12,2:20,3:3};
+          var usd=function(n){return '$'+Math.round(n).toLocaleString('en-US');};
+          var num=function(i){var v=parseFloat($(i).value);return isFinite(v)&&v>0?v:0;};
+          var fmt=function(n){return Number.isInteger(n)?n:n.toFixed(1);};
+          function calc(){
+            var T=num('cm-total'),o=num('cm-s4')+num('cm-s5')+num('cm-s6')+num('cm-s7');
+            var s3=Math.max(0,T-o),L=[0,0,0];
+            [1,2,3].forEach(function(k){
+              var s=k===3?s3:T,g=num('cm-g'+k)||1,h=s/g;
+              $('cm-s'+k).textContent=fmt(s);$('cm-h'+k).textContent=fmt(h);
+              L[k-1]=Math.max(0,k===3?(s-g*inI[3])*num('cm-j3'):(h-inI[k])*num('cm-j'+k));
+              $('cm-l'+k).textContent=usd(L[k-1]);
+            });
+            // phase-in: share of one entering cohort's CE-200 / WBL load falling in each fiscal year after entry
+            var P={2:[.05,.65,.30,0],w:[0,.35,.60,.05]},o2=num('cm-s4')+num('cm-s5')+num('cm-s6')+num('cm-s7'),pool=Math.max(0,T-o2);
+            for(var fy=0;fy<4;fy++){
+              var f1=fy<4?1:0,f2=0,fw=0;
+              for(var c=0;c<=fy;c++){f2+=P[2][fy-c];fw+=P.w[fy-c];}
+              var h1=T*f1/(num('cm-g1')||1),h2=T*f2/(num('cm-g2')||1),s3p=pool*fw,g3=num('cm-g3')||1;
+              var c1=Math.max(0,(h1-inI[1])*num('cm-j1')),c2=Math.max(0,(h2-inI[2])*num('cm-j2')),c3=Math.max(0,(s3p-g3*inI[3])*num('cm-j3'));
+              var vals={1:c1,2:c2,3:c3,t:c1+c2+c3};
+              ['1','2','3','t'].forEach(function(k){var e=document.querySelector('[data-ph="'+fy+','+k+'"]');if(e)e.textContent=usd(vals[k]);});
+            }
+            $('cm-i3s').textContent=fmt(inI[3]*(num('cm-g3')||0))+' students';
+          }
+          // hover tooltips: registration counts behind each non-CE-300 row
+          (function(){
+            function grid(terms,rows){
+              var h='<div class="cm-ttg" style="grid-template-columns:auto repeat('+(terms.length+1)+',3.4em)"><span class="l h">&nbsp;</span>';
+              terms.concat(['1 year']).forEach(function(t){h+='<span class="h">'+t+'</span>';});
+              rows.forEach(function(r){h+='<span class="l">'+r.c+'</span>';r.v.forEach(function(v){h+='<span>'+v+'</span>';});h+='<span class="y">'+r.v.reduce(function(a,b){return a+b;},0)+'</span>';});
+              return h+'</div>';
+            }
+            function parse(a){return a.map(function(x){var p=x.split(',');return {c:p[0],v:p.slice(1).map(Number)};});}
+            function sum(rows){return rows.reduce(function(t,r){return t+r.v.reduce(function(a,b){return a+b;},0);},0);}
+            function tip(id,terms,raw,split){
+              var rows=parse(raw),host=$(id).closest('tr').querySelector('.cm-def'),h;
+              if(split){var m=Math.ceil(rows.length/2);h='<div class="cm-ttb">'+grid(terms,rows.slice(0,m))+grid(terms,rows.slice(m))+'</div>';}
+              else h=grid(terms,rows);
+              host.insertAdjacentHTML('beforeend','<div class="cm-tt">'+h+'<div class="cm-ttt">Total: '+sum(rows)+'</div></div>');
+            }
+            tip('cm-s6',['SP26','SM26','FL26'],['ACCT-520,0,0,1','ACCT-H52…,21,0,0','ADFA-400,2,0,2','ADPR-503,24,5,12','BIO-503,4,1,2','CAS-513,0,0,0','CHEM-503,1,0,0','CJU-483,11,0,0','CMPSC-50…,0,0,0','CMPSC-50…,0,0,0','EC-503,4,3,0','ENG-514,4,1,5','ENG-515,0,0,0','ENT-521,3,0,0','ENVS-503,3,0,1','GCS-503,6,0,0','HST-522,5,0,0','ISOM-520,2,4,1','LAWU-521,11,0,2','LAWU-534,10,1,8','MGT-520,4,1,3','MKT-520,19,1,11','PAD-410,1,0,0','POLS-523,2,0,1','POLS-534,9,1,8','POLS-723,0,0,0','POLS-H52…,0,0,0','POLS-H53…,0,1,1','PSYCH-35…,33,14,35','SBS-520,2,2,0','SBS-521,1,2,0','SIB-520,1,0,0','SOC-483,2,0,0','SPAN-504,0,0,2','SPMT-520,1,0,1','SPMT-521,11,0,0','THETR-488,1,1,0'],true);
+            tip('cm-s4',['FL26','SP27'],['SEED-380,11,10','SEED-381,11,11','SEED-382,20,17','SEED-383,8,9','SEED-384,9,8','SEED-385,0,14','SEED-386,2,7']);
+            tip('cm-s7',['SP26','SM26','FL26'],['ACCT-560,8,4,9','FIN-560,53,15,21','ISOM-560,1,3,0']);
+          })();
+          // reset: when a row's input differs from its default, swap the defaults note for a reset button
+          ['cm-s4','cm-s5','cm-s6','cm-s7'].forEach(function(id){
+            var inp=$(id),def=inp.defaultValue,note=inp.closest('tr').querySelector('.cm-def'),b=document.createElement('button');
+            b.type='button';b.className='cm-reset';b.title='Reset to default ('+def+')';b.setAttribute('aria-label','Reset to default ('+def+')');
+            b.innerHTML='<span aria-hidden="true">↺</span> Reset';
+            note.parentNode.insertBefore(b,note);
+            function sync(){var d=inp.value.trim()!==def;note.style.display=d?'none':'';b.style.display=d?'inline-flex':'';}
+            inp.addEventListener('input',sync);
+            b.addEventListener('click',function(){inp.value=def;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.focus();});
+          });
+          document.getElementById('costModel').addEventListener('input',calc);calc();
+        })();
+        </script>
+
+        <div id="costHidden" style="display:none">
         <div class="cstc-grid" id="costCards">
           <div class="cstc" style="--c:var(--teal)">
             <h3 class="cstc-h">CE-100</h3>
@@ -2893,6 +3145,148 @@
         <hr class="planner-rule">
         <h3 class="sub" id="h-wbl-planner">WBL Section and Cost Planner</h3>
         <iframe class="cost-frame" id="wblCostFrame" src="WBL%20Course%20Cost%20Routing.html?embed=1" title="WBL course cost routing" scrolling="no"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- REQUIRED FOR EVERY STUDENT? -->
+    <section class="panel" id="panel-every" tabindex="-1">
+      <div class="panel-inner">
+        <h2 class="sec-title">Can Work-Based Learning Work for <u>Every</u> Student?</h2>
+
+        <h3 class="sub" id="ev-concern">The current state, and how it fuels this concern</h3>
+        <p>Right now, internships are optional for most Suffolk students, requiring departments to handle them on an ad hoc basis. Students often approach faculty and career advisors the semester before they hope to have an internship. If a faculty member agrees to take a student on in an internship course before they've secured a position, the explicit or implicit expectation may be that the faculty member will &ldquo;find a job for the student.&rdquo; Or perhaps the faculty member knows of a great opportunity, works with a student to help them secure it, and then enrolls them in an internship course.</p>
+        <p>One way or another, these experiences are often managed as individual opportunities for individual students, and there's frequently pressure on the faculty member to help provide the placement. It is completely understandable that anyone immersed in this context would hear &ldquo;let's commit to doing this for every student&rdquo; and be skeptical at best, but more likely horrified.</p>
+        <p><b>But the proposal is not simply to multiply today's internship model by the number of Suffolk students.</b> It establishes a broader definition of qualifying experience, prepares students much earlier, creates shared institutional infrastructure, and builds a network of opportunities that becomes stronger as more students participate.</p>
+        <div class="ev-jumps">
+          <a class="ev-jump" href="#required-for-every-student/ev-wbl">Not Just Internships</a>
+          <a class="ev-jump" href="#required-for-every-student/ev-scale">Economies of Scale</a>
+          <a class="ev-jump" href="#required-for-every-student/ev-prep">Structured Preparation</a>
+          <a class="ev-jump" href="#required-for-every-student/ev-help">Targeted Support</a>
+        </div>
+
+        <div class="ev-top-row"><a class="ev-top" href="#required-for-every-student">^ Top</a></div>
+
+        <h3 class="sub" id="ev-wbl">Work-based learning is more than just internships</h3>
+        <p>Traditional internships will remain an important, and often preferred, pathway. But the proposed requirement is for <b>Work-Based Learning (WBL)</b>, not specifically for a traditional internship. What matters is the substance and quality of the experience, rather than its title, location, or whether it follows a conventional internship structure.</p>
+        <p>To qualify, experiences must meet five criteria:</p>
+        <div class="crit-wrap">
+          <table class="crit">
+            <thead>
+              <tr><th>Criterion</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="c-name"><div class="cn"><span class="num">1</span><span class="cnm">Real Work</span></div></td>
+                <td class="c-desc">A majority of the student's responsibilities consist of substantive, career-relevant work that draws upon or extends academic learning and advances career exploration or preparation.</td>
+              </tr>
+              <tr>
+                <td class="c-name"><div class="cn"><span class="num">2</span><span class="cnm">Meaningful Time</span></div></td>
+                <td class="c-desc">The student completes at least 120 hours, including required training and activities integral to the role. With prior approval, two experiences may be combined to reach 120 hours, provided each independently satisfies all other criteria.</td>
+              </tr>
+              <tr>
+                <td class="c-name"><div class="cn"><span class="num">3</span><span class="cnm">Professional Supervision</span></div></td>
+                <td class="c-desc">A qualified professional or field-specific equivalent provides appropriate training, ongoing guidance and feedback, and an end-of-experience performance evaluation.</td>
+              </tr>
+              <tr>
+                <td class="c-name"><div class="cn"><span class="num">4</span><span class="cnm">Expanded Network</span></div></td>
+                <td class="c-desc">The student engages with at least two professionals beyond existing classroom, peer, and immediate supervisory relationships, gaining exposure to perspectives, pathways, communities, or opportunities relevant to their goals.</td>
+              </tr>
+              <tr>
+                <td class="c-name"><div class="cn"><span class="num">5</span><span class="cnm">Integrated Learning</span></div></td>
+                <td class="c-desc">The student identifies what they learned, connects it to academic and career development, and communicates the experience's value in a professional context.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>These shared standards make it possible for students to fulfill the requirement through a range of experiences, including traditional internships, faculty-supervised research, Suffolk's SEED clinics, and approved projects within existing employment. <b>The principle is flexible pathways, consistent standards.</b> Suffolk is not lowering expectations for what students should gain from WBL. It is recognizing that meaningful professional learning can occur in more settings than a traditional internship.</p>
+        <p>This also means Suffolk is not starting from zero. Many students already complete potentially qualifying experiences, whether or not they are formally documented as internships. A universal requirement would help the university recognize, support, assess, and expand that existing activity.</p>
+
+        <div class="ev-top-row"><a class="ev-top" href="#required-for-every-student">^ Top</a></div>
+
+        <h3 class="sub" id="ev-scale">Why the system becomes more effective at scale</h3>
+        <section class="wsec">
+          <h4 class="wh">From optional and reactive to required and proactive</h4>
+          <p>Students would know from the beginning of their Suffolk experience that Work-Based Learning is an expected part of their education. The requirement would appear on their degree audit, be reinforced through academic and career advising, and be supported by a sequence of required career education courses. This creates several important advantages:</p>
+          <div class="ev-accs">
+            <details class="ev-acc"><summary>Earlier preparation and planning.</summary><p>Students can begin exploring career interests, understanding potential WBL pathways, developing professional skills, and building relationships well before they need to secure an experience. An internship search becomes something students anticipate and prepare for, rather than an unexpected challenge they confront shortly before registration.</p></details>
+            <details class="ev-acc"><summary>A more consistent level of student readiness.</summary><p>Instead of faculty and career advisors encountering students with widely varying levels of preparation, the curriculum establishes a common foundation in career exploration, application materials, networking, searching, and professional expectations. Students will still need individualized guidance, but faculty and career advisors can build on preparation that has already occurred.</p></details>
+            <details class="ev-acc"><summary>Clearer expectations about students’ responsibility.</summary><p>Students are expected to take an active role in pursuing and securing an experience, with guidance and support from their CE-200 instructor, career advisor, and other Suffolk mentors. Students will identify and secure their internship or other qualifying experience before enrolling in the academic course through which it will be supervised and assessed. Enrollment in an internship course therefore does not create an obligation for the instructor to find a placement. Faculty expertise, professional connections, and mentorship remain enormously valuable in helping students identify opportunities, but the responsibility for securing them does not rest with individual instructors.</p></details>
+            <details class="ev-acc"><summary>More time to identify and address barriers.</summary><p>A predictable, multi-year process gives Suffolk more opportunities to recognize students who are struggling with their search, have financial or scheduling constraints, or need help identifying an appropriate pathway. Rather than discovering these challenges shortly before a student needs to register, the Career Center can intervene earlier.</p></details>
+          </div>
+          <p>The result is a fundamentally different starting point: students are not individually discovering the need for WBL and asking faculty to help them figure it out. They are moving through a shared, intentional process in which they have time to prepare, search, and seek support.</p>
+
+          <h4 class="wh">From fragmented individual arrangements to shared institutional infrastructure</h4>
+          <p>A universal requirement creates both the need and the opportunity to establish common infrastructure that supports everyone involved.</p>
+          <div class="ev-accs">
+            <details class="ev-acc"><summary>Shared processes and predictable timelines.</summary><p>Consistent criteria, approval procedures, deadlines, reminders, and documentation make the process easier to understand and navigate. Students know what is expected and when, faculty have clearer procedures for reviewing experiences, and the university can anticipate when students will need assistance. Rather than repeatedly developing individual solutions, departments and staff can rely on established processes.</p></details>
+            <details class="ev-acc"><summary>A common academic home for experiences not already supported by a course.</summary><p>CE-300 provides a structure for approving, overseeing, and assessing WBL experiences that do not fall within existing departmental internship courses or other approved academic pathways. This allows departments to maintain their own established programs without requiring each one to create new courses or take responsibility for administering every possible type of WBL.</p></details>
+            <details class="ev-acc"><summary>Better information about where opportunities exist.</summary><p>Right now, hundreds of Suffolk students likely secure internships without registering for an internship course. The university will never know who hired them, what the work involved, who supervised them, or whether the employer might welcome another student. A required internship and a shared system would capture this information and preserve the institutional knowledge created by each experience.</p></details>
+            <details class="ev-acc"><summary>Information that becomes useful to students, faculty, and advisors.</summary><p>Over time, Suffolk could maintain an accessible history of organizations and types of positions in which students have completed WBL. A student might explore where others in their major have found opportunities, while faculty and career advisors could use the same information to identify relevant employers, discuss possible pathways, or help students make connections. This does not mean broadly sharing individual students' placement information or supervisors' contact details. It means making accumulated institutional knowledge more useful.</p></details>
+            <details class="ev-acc"><summary>Greater visibility into progress and unmet needs.</summary><p>A common requirement makes it possible to understand how many students have completed WBL, how many are preparing or searching, and how many may require additional assistance. This allows resources to be directed where they are most needed, rather than relying on students to initiate contact when they encounter a problem.</p></details>
+            <details class="ev-acc"><summary>Better use of opportunities Suffolk already has.</summary><p>Departmental internship programs, faculty-led research, SEED clinics, and other substantive professional experiences already exist across the university. A common framework makes it easier to recognize qualifying experiences, identify opportunities for expansion, and help academic departments and campus partners plan for students' needs. It also allows new pathways to be developed intentionally rather than negotiated as one-off exceptions.</p></details>
+          </div>
+          <p>Importantly, this infrastructure becomes more useful as it is used more widely. The same approval process can serve hundreds of students, common communications can reach entire cohorts, and each completed experience contributes information that helps the next student. Faculty and staff can spend less time navigating administrative uncertainty and more time providing the academic and individualized guidance that students genuinely need.</p>
+
+          <h4 class="wh">From isolated placements to a self-reinforcing network of opportunities</h4>
+          <p><b>The effort required to secure more internships need not grow in direct proportion to the number of students seeking them.</b> As participation increases, a growing network of students, employers, supervisors, and alumni can help generate new opportunities, strengthen existing relationships, and make future placements easier to secure.</p>
+          <p>Several reinforcing benefits emerge:</p>
+          <div class="ev-accs">
+            <details class="ev-acc"><summary>Every successful experience can help create the next opportunity.</summary><p>An employer who has a positive experience with a Suffolk intern may be more inclined to recruit another the following semester or year. A supervisor may share that experience with colleagues or identify additional work suitable for future interns. Rather than beginning each search from scratch, Suffolk can build on relationships developed through previous students' success.</p></details>
+            <details class="ev-acc"><summary>One employer relationship can support many students over time.</summary><p>Supporting 1,000 students does not necessarily mean establishing 1,000 separate employer relationships. Some organizations can host multiple interns at once, others recruit annually, and still others offer positions across different teams or professional functions. An established relationship may produce multiple opportunities over many years, particularly as Suffolk becomes a familiar and reliable source of student talent.</p></details>
+            <details class="ev-acc"><summary>A larger pool of interested students makes Suffolk a more attractive recruiting partner.</summary><p>Today, even when an alum, donor, faculty colleague, or employer proactively approaches Suffolk with an internship opportunity, generating student applications can be surprisingly difficult. A universal requirement creates a more consistent population of students actively preparing for and seeking experiences. That makes it easier to connect employers offering opportunities with students looking for them, and increases the likelihood that employers have a positive recruiting experience and return in the future.</p></details>
+            <details class="ev-acc"><summary>Greater participation improves our ability to match students and opportunities.</summary><p>With a clearer understanding of students' interests, majors, preparation, and intended WBL timelines, Suffolk can connect employers with more relevant groups of candidates. An opportunity that may not fit one student can be shared with others, and employer outreach can be informed by a more predictable pool of students seeking particular types of experiences. This makes the university more responsive to employers and makes opportunities less likely to go unfilled simply because the right students never learned about them.</p></details>
+            <details class="ev-acc"><summary>A growing network creates more pathways into the workforce.</summary><p>Students who intern with an organization may eventually become full-time employees, professional contacts, mentors, and alumni advocates. As more Suffolk graduates become established in their fields, they can help future students identify opportunities, build connections, and gain access to organizations that may not previously have recruited from Suffolk.</p></details>
+            <details class="ev-acc"><summary>Each year builds on the knowledge and relationships developed in previous years.</summary><p>More students completing WBL means more employer relationships, more examples of successful experiences, better information about where students find opportunities, and more people who can help facilitate future connections. These benefits accumulate rather than disappearing when an individual internship ends.</p></details>
+          </div>
+        </section>
+
+        <div class="ev-top-row"><a class="ev-top" href="#required-for-every-student">^ Top</a></div>
+
+        <h3 class="sub" id="ev-prep">How CE-100, CE-200, and Career Plans prepare students for success</h3>
+        <p>A more effective institutional system is only part of the solution. Students must also have the preparation, confidence, and practical skills to pursue meaningful experiences. This is one of the reasons the proposed <b>Career Strategy &amp; Design curriculum</b> includes two 1-credit courses and an iterative, student-authored Career Plan.</p>
+
+        <section class="wsec">
+          <div class="ev-course" data-course="CE-100"></div>
+          <div class="ev-course" data-course="CE-200"></div>
+
+          <h4 class="wh">Students' iterative, shareable Career Plan</h4>
+          <p>At four points throughout their undergraduate experience, students revisit and update a personal Career Plan, documenting their evolving interests, experiences, career goals, and concrete next actions. Rather than four separate assignments, it becomes a continuous record of each student's development, and a resource that students, faculty, and advisors can return to throughout their time at Suffolk. It is also a space where they can connect insights and artifacts from other coursework and extracurricular activities, providing a richer set of information to guide their career decisions.</p>
+          <ul class="wlist">
+            <li><b>Career Plan v1.0</b> is completed as the final assignment for CE-100. Among other things, students set an intended WBL timeline, goal locations or roles, and an initial action plan to prepare for WBL placement.</li>
+            <li><b>Career Plan v2.0</b> is completed as the final assignment of CE-200, when students have either secured or are actively pursuing a WBL experience. It includes learning goals for the experience and other relevant pre-WBL information.</li>
+          </ul>
+          <p>The Career Plan is visible to faculty and advisors, and also populates a database that supports tracking, scheduling, triaged support, and student reminders. Along with strong advising from faculty about timing of coursework and WBL, the Career Plan will be an invaluable tool to ensure timely preparation and application for internships and other WBL experiences.</p>
+
+  
+        </section>
+
+        <div class="ev-top-row"><a class="ev-top" href="#required-for-every-student">^ Top</a></div>
+
+        <h3 class="sub" id="ev-help">What happens when students still need additional help?</h3>
+        <p>Even with earlier preparation, a structured search process, and a growing network of opportunities, some students will have difficulty securing an appropriate experience. Others will face financial, personal, academic, or logistical circumstances that make a conventional internship difficult or impractical. The proposal anticipates these students rather than assuming that the same pathway will work for everyone.</p>
+
+        <section class="wsec">
+          <h4 class="wh">The Experience Accelerator: Intensive support before graduation</h4>
+          <p>After junior-year Spring Break (Thanksgiving Break for Fall grads), any student who has not completed or secured a future approved WBL experience would be automatically enrolled in <b>The Experience Accelerator</b> through the Career Center. For the Fall 2027 incoming cohort, this would be in <b>March 2030</b>. In March and April, this program would provide intensive support for securing remaining summer experiences, and the program would continue through the summer to support students' searches for a fall experience.</p>
+          <p>Students still part of the Experience Accelerator at the beginning of their penultimate semester would be connected  directly to an additional set of experiences. Possibilities include:</p>
+          <ul class="wlist">
+            <li><b>Special projects with Suffolk departments and campus partners</b>, offering substantive, professionally supervised work connected to students' academic and career interests.</li>
+            <li><b>Alumni-supported opportunities</b>, including project-based internships or professionally supervised work with especially engaged alumni employers and partners.</li>
+            <li><b>Additional employer and community partnerships</b>, developed to expand opportunities for students who encounter barriers to traditional internship searches.</li>
+          </ul>
+          <p>Each experience would need to meet the same WBL quality criteria.</p>
+
+
+          <p>The Experience Accelerator's precise staffing, delivery model, mix of opportunities, and operating procedures would be developed and refined between January 2027 and September 2029, informed by student needs and experience with earlier WBL pathways. The goal in this document is not to finalize every operational detail years in advance, but to illustrate the type of systemic support we can envision and develop for students whose initial few searches are unsuccessful.</p>
+
+          <h4 class="wh">A petition process for exceptional circumstances</h4>
+          <p>Finally, the proposal anticipates a narrowly defined petition process for students who, despite appropriate preparation, sustained effort, and access to additional support, cannot reasonably complete the requirement because of significant or exceptional circumstances.</p>
+          <p>Petitions would be reviewed individually through an established process, with relevant circumstances and documented efforts considered. Accommodations or alternative ways to fulfill the requirement would be explored before an exception to the requirement itself. Specific eligibility criteria, procedures, and potential remedies would be developed before the first participating cohort approaches graduation.</p>
+          <p>The intent is to preserve the integrity of the universal WBL requirement while recognizing that no academic requirement can anticipate every student's situation.</p>
+        </section>
+
+        <div class="ev-top-row"><a class="ev-top" href="#required-for-every-student">^ Top</a></div>
       </div>
     </section>
 
@@ -2927,7 +3321,7 @@
 
         <section class="wsec" id="sec-f-teaching">
           <h3 class="sub" id="f-teaching">New Teaching Opportunities</h3>
-          <p>The two one-credit courses create new opportunities to draw on faculty expertise while making full use of Suffolk's investment in professional career education staff. A coordinated curriculum will provide consistent learning outcomes and instructional resources, while allowing faculty to contribute disciplinary perspectives or teach sections where appropriate. This approach is intended to expand instructional capacity without requiring departments to independently develop and administer new career education programs.</p>
+          <p>The two 1-credit courses create new opportunities to draw on faculty expertise while making full use of Suffolk's investment in professional career education staff. A coordinated curriculum will provide consistent learning outcomes and instructional resources, while allowing faculty to contribute disciplinary perspectives or teach sections where appropriate. This approach is intended to expand instructional capacity without requiring departments to independently develop and administer new career education programs.</p>
 
           <h4 class="wh">CE-100: Career Exploration</h4>
           <p>CE-100 is envisioned as a common curriculum with shared learning outcomes and assessments. The Career Center would play a substantial instructional and coordinating role, supported by faculty and other qualified instructors as appropriate.</p>
@@ -2942,7 +3336,7 @@
           <h4 class="wh">Shared Instructional Resources</h4>
           <p>Faculty teaching CE-100 or CE-200 would have access to common curricula, learning outcomes, instructional materials, and assessment tools developed in coordination with the Career Center.</p>
           <p>The intention is to provide a strong, consistent curricular foundation while allowing instructors to bring their own expertise and appropriate disciplinary examples into the classroom.</p>
-          <p class="wsec-todo">[TBD: Finalize instructor eligibility, section sizes, training expectations, teaching-load arrangements, and compensation for the one-credit courses.]</p>
+          <p class="wsec-todo">[TBD: Finalize instructor eligibility, section sizes, training expectations, teaching-load arrangements, and compensation for the 1-credit courses.]</p>
         </section>
 
         <section class="wsec" id="sec-f-wbl">
@@ -2972,9 +3366,9 @@
           <p>A universal student requirement must be supported by a corresponding institutional investment in the people, systems, and resources needed to deliver it successfully. CSD seeks to maximize Suffolk's existing career education capacity while identifying where additional staffing, instructional funding, and administrative infrastructure will be necessary. Coordinated systems for WBL tracking and student support should also reduce duplicated administrative work for faculty and departments, rather than adding new responsibilities to already demanding workloads.</p>
 
           <h4 class="wh">Instructional Investment</h4>
-          <p>Suffolk must provide sufficient instructional capacity for the two one-credit courses and qualifying WBL courses. This includes funding additional teaching where needed and recognizing increased workloads in existing instructional arrangements.</p>
+          <p>Suffolk must provide sufficient instructional capacity for the two 1-credit courses and qualifying WBL courses. This includes funding additional teaching where needed and recognizing increased workloads in existing instructional arrangements.</p>
           <p>The proposed approach seeks to make full use of the Career Center's established staffing and expertise while identifying areas where additional instructional investment will be necessary.</p>
-          <p>Detailed estimates and scenario assumptions are provided in the <a href="#cost-and-logistics">Cost and Logistics</a> section.</p>
+          <p>Detailed estimates and scenario assumptions are provided in the <a href="#annual-cost-model">Annual Cost Model</a> section.</p>
           <p class="wsec-todo">[TBD: Finalize instructional cost estimates, existing-course offsets, staffing allocations, and required new investment. Identify which assumptions have been validated with academic leadership.]</p>
 
           <h4 class="wh">Centralized WBL Administration and Tracking</h4>
@@ -3080,10 +3474,10 @@
             </div>
           </div>
           <div class="faq-item">
-            <button class="faq-q">Why require two additional one-credit courses?</button>
+            <button class="faq-q">Why require two additional 1-credit courses?</button>
             <div class="faq-a">
               <p>The two courses address different stages of students' development. CE-100 helps students evaluate possibilities and connect their academic experiences to emerging goals. CE-200 moves from exploration toward action, preparing students to pursue opportunities and navigate professional expectations.</p>
-              <p>The one-credit structure provides dedicated instructional time without requiring the equivalent of two additional three-credit courses. The courses also establish required points of engagement with the evolving Career Plan and prepare students for meaningful work-based learning.</p>
+              <p>The 1-credit structure provides dedicated instructional time without requiring the equivalent of two additional three-credit courses. The courses also establish required points of engagement with the evolving Career Plan and prepare students for meaningful work-based learning.</p>
               <p class="wsec-todo">[TBD: Confirm whether both credits are additions to the current Shared General Education total, replace existing credits, or are absorbed through the revised core's overall credit structure.]</p>
             </div>
           </div>
@@ -3308,7 +3702,7 @@
             <div class="faq-a">
               <p>A university-wide requirement requires corresponding investment in instructional capacity, faculty compensation, student support, and administrative infrastructure.</p>
               <p>CSD seeks to make effective use of Suffolk's existing Career Center staffing and expertise while identifying additional resources necessary to deliver the requirement responsibly.</p>
-              <p>The <a href="#cost-and-logistics">Cost and Logistics</a> section provides preliminary instructional models and assumptions.</p>
+              <p>The <a href="#annual-cost-model">Annual Cost Model</a> section provides preliminary instructional models and assumptions.</p>
               <p class="wsec-todo">[TBD: Confirm funding commitments, approved staffing allocations, implementation costs, and resource decisions with senior leadership.]</p>
             </div>
           </div>
@@ -3896,7 +4290,7 @@
     if(w && e.source===w.contentWindow && e.data && e.data.wblLive){ CARDS.wbl=e.data.wblLive; paintCards(); }
     if(w && e.source===w.contentWindow && e.data && e.data.wblCostHeight) w.style.height=Math.ceil(e.data.wblCostHeight)+"px";
   });
-  var SLUG={throughline:"career-plan",howwork:"cost-and-logistics",stories:"student-stories",faculty:"faculty-roles-and-resources"}, KEYOF={"how-the-work-gets-done":"howwork"}, applyingHash=false;
+  var SLUG={throughline:"career-plan",every:"required-for-every-student",howwork:"annual-cost-model",stories:"student-stories",faculty:"faculty-roles-and-resources"}, KEYOF={"how-the-work-gets-done":"howwork","cost-and-logistics":"howwork"}, applyingHash=false;
   Object.keys(SLUG).forEach(function(k){ KEYOF[SLUG[k]]=k; });
   function hashFor(key,sub){ return "#"+(SLUG[key]||key)+(sub?"/"+sub:""); }
   function pushHash(key,sub,replace){
