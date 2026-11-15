@@ -78,7 +78,7 @@ button{font-family:inherit;font-size:inherit;color:inherit}
 
 /* ---------- table ---------- */
 .wrap{padding:0 46px 90px}
-table{width:100%;border-collapse:collapse;font-size:.8125rem}
+table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.8125rem}
 thead th{position:sticky;top:var(--barh,168px);z-index:20;
   background:#F7F8FA;
   font-size:.6875rem;font-weight:600;color:var(--navy);
@@ -95,10 +95,14 @@ tbody tr:hover,tbody tr:focus-visible{background:var(--tint-05)}
 tbody tr.pos{background:rgba(64,193,172,.08)}
 tbody tr.pos:hover,tbody tr.pos:focus-visible{background:rgba(64,193,172,.13)}
 tbody td{padding:5px 10px;vertical-align:middle}
+td.xn{padding-left:0;white-space:nowrap;color:var(--navy)}
 td.nm{color:var(--ink);font-weight:500;white-space:nowrap}
-td.tr8{font-size:.75rem}
-td.dp,td.pg{max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-td.ic{width:34px;text-align:center;padding:4px 6px}
+td.tr8{font-size:.75rem;text-align:center}
+thead th.m-hide{text-align:center}
+td.sp,thead th.sp{padding:0}
+td.dp,td.pg,td.xp{max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+td.ic{width:34px;text-align:center;padding:4px 2px}
+thead th.ic{text-align:center;padding-left:2px;padding-right:2px}
 .iconbtn{display:inline-flex;align-items:center;justify-content:center;color:var(--navy);
   width:24px;height:24px;border:0;background:none;cursor:pointer;border-radius:3px;
   transition:background .18s ease}
@@ -161,7 +165,7 @@ td.ic{width:34px;text-align:center;padding:4px 6px}
   .strip{padding:22px 22px 16px}.statbar{padding:11px 22px}
   .bar{padding:9px 22px}.wrap{padding:0 22px 70px}
   .head h1{font-size:1.375rem}.stat .pct{font-size:1.875rem}.pie{width:62px;height:62px}
-  td.dp,td.pg{max-width:150px}
+  td.dp,td.pg,td.xp{max-width:150px}
   .hero .pct{font-size:2.25rem}
 }
 @media (max-width:760px){
@@ -274,9 +278,9 @@ td.ic{width:34px;text-align:center;padding:4px 6px}
 <main class="wrap">
   <table id="tbl">
     <colgroup>
-      <col style="width:11%"><col style="width:13%"><col class="m-hide" style="width:7%">
-      <col class="hide" style="width:21%"><col class="hide" style="width:18%">
-      <col style="width:9%"><col style="width:40px"><col style="width:40px"><col style="width:40px">
+      <col style="width:11%"><col style="width:11%"><col class="hide" style="width:27%"><col class="hide" style="width:34px">
+      <col style="width:34px"><col style="width:34px"><col style="width:34px">
+      <col class="m-hide" style="width:24px"><col class="m-hide" style="width:56px"><col class="hide" style="width:17%"><col class="hide">
     </colgroup>
     <thead><tr id="hr"></tr></thead>
     <tbody id="tb"></tbody>
@@ -301,6 +305,35 @@ var $=function(i){return document.getElementById(i)};
 function boot(D){
 var S=D.students, ST=D.stats, TN=D.termname;
 TOTAL=ST.total;
+
+/* ---- most recent experience (experience, else registered course, else blank) ---- */
+var MON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+function dkey(d){ /* sortable number from a free-form date/range; uses the latest date found */
+  var s=String(d||'').toLowerCase(), best=0, m, re=/(\d{4})/g;
+  while((m=re.exec(s))){
+    var y=+m[1], mo=0, pre=s.slice(Math.max(0,m.index-9),m.index);
+    var mm=pre.match(/([a-z]{3})[a-z]*\.?\s*$/); if(mm&&MON[mm[1]]) mo=MON[mm[1]];
+    else{var n=pre.match(/(\d{1,2})[\/\-]\s*$/); if(n&&+n[1]<=12) mo=+n[1]}
+    best=Math.max(best,y*100+mo);
+  }
+  if(/present|current|ongoing/.test(s)) best=Math.max(best,999912);
+  return best;
+}
+function pick(arr,keyf){
+  var bi=-1,bk=-1;
+  arr.forEach(function(x,i){var k=keyf(x); if(k>bk){bk=k;bi=i}});
+  return bi<0?null:arr[bi];
+}
+S.forEach(function(s){
+  var e=pick(s.ex,function(x){return dkey(x.d)});
+  var seed=s.cq.filter(function(x){return x.ty==='SEEDClinic'}).length;
+  s.xn=0;
+  if(e){s.xn=s.ex.length-1+seed;s.xp=[e.e||'Site not recorded',e.r].filter(function(x){return x&&String(x).trim()}).join(' – ');return}
+  var c=pick(s.cq,function(x){var m=String(x.tm||'').match(/(spring|summer|fall|winter)\s+(\d{4})/i);
+    return m?(+m[2])*10+({winter:0,spring:1,summer:2,fall:3}[m[1].toLowerCase()]):0});
+  s.xn=c?s.cq.length-1:0;
+  s.xp=c?[c.c,c.n].filter(function(x){return x&&String(x).trim()}).join(' – '):'';
+});
 
 /* ---- filters ---- */
 var F={q:'',school:'',dept:'',prog:''};
@@ -340,14 +373,15 @@ $('q').addEventListener('input',function(){F.q=this.value.trim().toLowerCase();r
 
 /* ---- sort ---- */
 var COLS=[
- {k:'l',t:'Last',c:'nm'},{k:'f',t:'First',c:'nm'},{k:'sc',t:'SCH',c:'tr8 m-hide'},
- {k:'dp',t:'Department',c:'dp hide'},{k:'pg',t:'Program',c:'pg hide'},
-{k:'rz',t:'Resume',c:'ic',ns:1},
- {k:'li',t:'LinkedIn',c:'ic',ns:1},{k:'q',t:'WBL',c:'ic'}
+ {k:'l',t:'Last',c:'nm'},{k:'f',t:'First',c:'nm'},
+ {k:'xp',t:'Experience',c:'xp hide'},{k:'xn',t:'',c:'xn hide',ns:1},
+ {k:'q',t:'WBL',c:'ic'},{k:'rz',t:'RES',c:'ic',ns:1},{k:'li',t:'LI',c:'ic',ns:1},
+ {k:'sp',t:'',c:'sp m-hide',ns:1},{k:'sc',t:'SCH',c:'tr8 m-hide'},
+ {k:'dp',t:'Department',c:'dp hide'},{k:'pg',t:'Program',c:'pg hide'}
 ];
 var SORT={k:'l',dir:1};
 $('hr').innerHTML=COLS.map(function(c,i){
-  var cls=(c.ns?'':'so')+(c.c.indexOf('hide')>-1?' hide':'');
+  var cls=(c.ns?'':'so')+(c.c.indexOf('hide')>-1?' hide':'')+(c.c==='ic'?' ic':'');
   return '<th class="'+cls+'"'+(c.ns?'':' data-i="'+i+'" tabindex="0" role="button"')+
     '>'+esc(c.t)+'<span class="ar">▲</span></th>'}).join('');
 function hsort(i){
@@ -418,10 +452,12 @@ function render(){
       : '<span class="badge n"><span class="mk" aria-hidden="true">?</span><span class="sr">None known</span></span>';
     return '<tr tabindex="0" data-i="'+i+'"'+(s.q?' class="pos"':'')+'>'+
       '<td class="nm">'+esc(s.l)+'</td><td class="nm">'+esc(s.f)+'</td>'+
-      '<td class="tr8 m-hide">'+esc(s.sc)+'</td>'+
+      '<td class="xp hide" title="'+esc(s.xp)+'">'+esc(s.xp)+'</td>'+
+      '<td class="xn hide">'+(s.xn>0?'<b>+'+s.xn+'</b>':'')+'</td>'+
+      '<td class="ic">'+bd+'</td><td class="ic">'+rz+'</td><td class="ic">'+li+'</td>'+
+      '<td class="sp m-hide"></td><td class="tr8 m-hide">'+esc(s.sc)+'</td>'+
       '<td class="dp hide" title="'+esc(s.dp)+'">'+esc(s.dp)+'</td>'+
-      '<td class="pg hide" title="'+esc(s.pg)+'">'+esc(s.pg)+'</td>'+
-      '<td class="ic">'+rz+'</td><td class="ic">'+li+'</td><td class="ic">'+bd+'</td></tr>';
+      '<td class="pg hide" title="'+esc(s.pg)+'">'+esc(s.pg)+'</td></tr>';
   }).join('');
   $('tb').innerHTML=h;
   offs();
