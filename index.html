@@ -591,6 +591,8 @@
   .cost-main td.cost-rc .tip{border-bottom:0;}
   .cost-main td.cost-name{white-space:nowrap;}
   .cost-main th.cost-dn,.cost-main td.cost-dn{text-align:left;white-space:nowrap;padding-left:6px;}
+  .cost-main th.cost-op,.cost-main td.cost-op{width:1%;padding-left:2px;padding-right:2px;text-align:center;color:#6b7488;}
+  .cost-main th.cost-ce{width:7.5em;}
   .cost-inl{display:inline-block;text-align:center;}
   .cost-sub{display:block;font-size:.75rem;font-weight:400;color:#6b7488;}
   .cost-money{display:inline-flex;align-items:center;gap:2px;}
@@ -1329,7 +1331,7 @@
           <p class="cost-intro">Adjust enrollment, section size, and instructor compensation to see projected new spending per fiscal year.</p>
           <div class="cost-top"><label for="cost-total"><b>Students per class year:</b></label> <input type="number" min="0" step="1" id="cost-total"> <button type="button" class="cost-flow" id="cohortFlowBtn">(<span class="cost-dt">avg incoming class year size =<br>avg # of students on WBL/year</span>)<span class="cost-q" aria-hidden="true">?</span></button></div>
           <table class="cost-main">
-            <thead><tr><th>Course</th><th>Credits</th><th>Students/yr</th><th class="cost-dn"></th><th>Section size</th><th>Sections/yr</th><th>CEDS in-load sections</th><th>Rate</th><th class="cost-rc">Replaced Courses</th><th id="costNewTh">New cost</th></tr></thead>
+            <thead><tr><th>Course</th><th>Credits</th><th>Students/yr</th><th class="cost-dn"></th><th>Section size</th><th>Sections/yr</th><th class="cost-op"></th><th class="cost-ce">CEDS in-load sections ($0)</th><th class="cost-op"></th><th>Stipended sections</th><th class="cost-op"></th><th>Rate</th><th class="cost-rc">Replaced Courses</th><th class="cost-op"></th><th id="costNewTh">New cost</th></tr></thead>
             <tbody></tbody>
           </table>
           <table class="cost-ph">
@@ -1556,7 +1558,7 @@ window.SITE = {
       name: "Career Exploration",
       credits: "1 credit, new to both SBS and CAS",
       timing: "First year, 2nd semester",
-      instruction: "Career Staff (5); faculty & staff; local alumni(?)",
+      instruction: "12 in-load sections/year taught by Career Staff ($0 new dollars)\n20-30 stipended sections/year taught by interested faculty, qualified staff; local alumni(?)",
       tagline: "Students explore potential career pathways through self-assessment, conversations with faculty, peers, and professionals, and evidence-based career research. Their investigations may extend broadly across disciplines or deeply within an established field of interest. Students develop foundational skills for communicating their emerging qualifications, and synthesize their learning into a Career Exploration Plan that identifies promising directions and actionable, measurable next steps.",
       description: "Through guided self-assessment, exploration of Suffolk's academic opportunities, and evidence-based career research, students investigate how their interests, strengths, and experiences might shape their academic and professional directions. Students may explore broadly across disciplines or examine possibilities more deeply within an established field of interest, identifying occupational areas using the Bureau of Labor Statistics' classification system. They engage with faculty and professionals, evaluate labor-market information, and develop foundational skills for communicating their emerging qualifications. Attention is also given to how financial and personal circumstances influence educational and career decisions. Students establish a baseline of career readiness and confidence through a validated assessment and synthesize their learning into a **Career Exploration Plan** identifying 2–4 occupational areas of interest, outstanding questions, and specific, measurable actions for the following semester. The course establishes a foundation for more focused professional preparation in CE-200.",
       learningOutcomes: [
@@ -1592,7 +1594,7 @@ window.SITE = {
       name: "Career Navigation",
       credits: "1 credit, new in SBS, replacing CAS-201 and its analogues",
       timing: "Preferred Sophomore fall or spring, with Junior year available; explore possibility of online summer sections",
-      instruction: "Career Staff (10); department faculty, especially those who also teach the internship course, if desired",
+      instruction: "20 in-load sections/year taught by Career Staff ($0 new dollars)\n10-20 stipended sections/year taught by interested faculty, especially those who also teach the internship course, if desired",
       tagline: "Students practice critical career management skills such as targeted job searches and applications, leveraging professional networks in one’s search, and preparing to interview with confidence. They will also discuss how to navigate common workplace challenges and to meet or exceed expectations on the job. Students develop a cumulative Career Navigation Plan that establishes concrete steps toward securing and making the most of a WBL experience.",
       description: "Building on CE-100, this course prepares students to **pursue, secure, and succeed in** an internship or other qualifying work-based learning experience. Students reassess their career readiness and confidence, refine their occupational interests, and investigate specific opportunities, identifying gaps between their qualifications and employer expectations. They strengthen their resumes and application materials, practice interviewing, and apply professional networking and targeted search strategies to pursue opportunities. Students also examine workplace expectations, professional relationships, and strategies for learning effectively from supervised work experiences. The course culminates in an individualized **Career Navigation Plan** documenting either a secured work-based learning experience or a targeted pursuit strategy with specific opportunities, application milestones, and a timeline for securing placement. Students also establish learning goals and preparation priorities to maximize their success in the experience.",
       learningOutcomes: [
@@ -1964,7 +1966,7 @@ window.SITE = {
       return '<div class="cc-pair"><div>'+sec("Credits",'<p>'+md(c.credits)+'</p>')+'</div><div>'+sec("Timing",'<p>'+md(c.timing)+'</p>')+'</div></div>';
     });
     both(row++, "cc-sec", function(c, code){
-      return sec("Instruction",'<p>'+md(c.instruction)+'</p>')+
+      return sec("Instruction",'<p>'+md(c.instruction).split("\n").join('</p><p>')+'</p>')+
         '<h4 class="cm-h cc-cost-h">Projected New Spending per FY</h4><p><a href="#annual-cost-model" class="cost-link" data-cost="'+code+'"></a></p>';
     });
     both(row++, "cc-sec", function(c){ return sec("Description",'<p>'+md(c.description)+'</p>'); });
@@ -2074,9 +2076,9 @@ window.SITE = {
       if(k===2) tr.className = "cost-gs";
       tr.innerHTML = '<td class="cost-name">'+esc(c.label)+'</td><td>'+c.credits+'</td><td data-out="students"></td><td class="cost-dn"></td>'+
         '<td>'+input(c.size, c.key+" section size")+'</td><td data-out="sections"></td>'+
-        '<td>'+c.inLoad+'</td>'+
+        '<td class="cost-op">−</td><td>'+c.inLoad+'</td><td class="cost-op">=</td><td data-out="stip"></td><td class="cost-op">×</td>'+
         '<td><span class="cost-money">$'+input(c.rate, c.key+" rate per "+c.per)+'</span><span class="cost-unit">/'+c.per+'</span></td>'+
-        '<td class="cost-rc">'+(c.replaces ? '<span class="tip" tabindex="0" data-tip="'+esc(c.replaces.courses.join("\n"))+'">('+usd(c.replaces.amount)+')<span class="cost-q" aria-hidden="true">?</span></span>' : '')+'</td><td data-out="cost"></td>';
+        '<td class="cost-rc">'+(c.replaces ? '<span class="tip" tabindex="0" data-tip="'+esc(c.replaces.courses.join("\n"))+'">−'+usd(c.replaces.amount)+'<span class="cost-q" aria-hidden="true">?</span></span>' : '')+'</td><td class="cost-op">=</td><td data-out="cost"></td>';
       tbody.appendChild(tr);
       var ins = tr.querySelectorAll("input");
       return {c:c, tr:tr, size:ins[0], rate:ins[1]};
@@ -2105,13 +2107,13 @@ window.SITE = {
         var Z = M.zeroCredit;
         tr.innerHTML = '<td class="cost-name">'+esc(g.label)+'</td><td>'+g.credits+'</td>'+
           '<td>'+input(def, g.label+" students per year")+'</td><td class="cost-dn">'+defNote+'</td>'+
-          '<td>'+input(Z.size, "0-credit section size")+'</td><td data-out="sections"></td><td>--</td>'+
-          '<td><span class="cost-money">$'+input(Z.rate, "0-credit rate per section")+'</span><span class="cost-unit">/section</span></td><td class="cost-rc"></td><td data-out="cost"></td>';
+          '<td>'+input(Z.size, "0-credit section size")+'</td><td data-out="sections"></td><td class="cost-op">−</td><td>--</td><td class="cost-op">=</td><td data-out="stip"></td><td class="cost-op">×</td>'+
+          '<td><span class="cost-money">$'+input(Z.rate, "0-credit rate per section")+'</span><span class="cost-unit">/section</span></td><td class="cost-rc"></td><td class="cost-op">=</td><td data-out="cost"></td>';
         var zi = tr.querySelectorAll("input");
         zero = {c:{inLoad:0}, tr:tr, size:zi[1], rate:zi[2], students:zi[0]};
       } else {
         tr.innerHTML = '<td class="cost-name">'+esc(g.label)+'</td><td>'+g.credits+'</td><td>'+input(def, g.label+" students per year")+'</td>'+
-          '<td class="cost-dn">'+defNote+'</td><td colspan="6" class="cost-muted-note"><div class="cost-nrow"><span>'+esc(g.note)+'</span></div></td>';
+          '<td class="cost-dn">'+defNote+'</td><td colspan="11" class="cost-muted-note"><div class="cost-nrow"><span>'+esc(g.note)+'</span></div></td>';
       }
       tbody.appendChild(tr);
       var inp = tr.querySelector("input"), note = tr.querySelector(".cost-def"), reset = tr.querySelector(".cost-reset");
@@ -2153,9 +2155,11 @@ window.SITE = {
       rows.forEach(function(r, k){
         r.tr.querySelector('[data-out="students"]').textContent = fmt(base[k]);
         r.tr.querySelector('[data-out="sections"]').textContent = sections(r, base[k]);
+        r.tr.querySelector('[data-out="stip"]').textContent = Math.max(0, sections(r, base[k])-r.c.inLoad);
         r.tr.querySelector('[data-out="cost"]').textContent = usd(cost(r, base[k]));
       });
       zero.tr.querySelector('[data-out="sections"]').textContent = sections(zero, num(zero.students));
+      zero.tr.querySelector('[data-out="stip"]').textContent = sections(zero, num(zero.students));
       zero.tr.querySelector('[data-out="cost"]').textContent = usd(gross(zero, num(zero.students)));
       var phRows = ph.querySelectorAll("tbody tr");
       M.fiscalYears.forEach(function(f, fy){
