@@ -592,7 +592,7 @@
   .cost-main td.cost-name{white-space:nowrap;}
   .cost-main th.cost-dn,.cost-main td.cost-dn{text-align:left;white-space:nowrap;padding-left:6px;}
   /* the three section counts share one fixed width and are centered, so each - = x symbol sits the same distance from the number on either side */
-  .cost-main th.cost-n,.cost-main td.cost-n{width:6.5em;text-align:center;padding-left:0;padding-right:0;}
+  .cost-main th.cost-n,.cost-main td.cost-n{width:6.5em;min-width:6.5em;text-align:center;padding-left:0;padding-right:0;}
   .cost-main th.cost-op,.cost-main td.cost-op{width:1.5em;padding-left:0;padding-right:0;text-align:center;color:#6b7488;}
   .cost-main td.cost-n + td.cost-op + td{padding-left:0;}
   .cost-inl{display:inline-block;text-align:center;}
@@ -1333,7 +1333,7 @@
           <p class="cost-intro">Adjust enrollment, section size, and instructor compensation to see projected new spending per fiscal year.</p>
           <div class="cost-top"><label for="cost-total"><b>Students per class year:</b></label> <input type="number" min="0" step="1" id="cost-total"> <button type="button" class="cost-flow" id="cohortFlowBtn">(<span class="cost-dt">avg incoming class year size =<br>avg # of students on WBL/year</span>)<span class="cost-q" aria-hidden="true">?</span></button></div>
           <table class="cost-main">
-            <thead><tr><th>Course</th><th>Credits</th><th>Students/yr</th><th class="cost-dn"></th><th>Section size</th><th class="cost-n">Sections/yr</th><th class="cost-op"></th><th class="cost-n">CEDS in-load ($0)</th><th class="cost-op"></th><th class="cost-n">Stipended sections</th><th class="cost-op"></th><th>Rate</th><th class="cost-rc">Replaced Courses</th><th class="cost-op"></th><th id="costNewTh">New cost</th></tr></thead>
+            <thead><tr><th>Course</th><th>Credits</th><th>Students/yr</th><th class="cost-dn"></th><th>Section size</th><th class="cost-n">Sections/ year</th><th class="cost-op"></th><th class="cost-n">CEDS in‑load ($0)</th><th class="cost-op"></th><th class="cost-n">Stipended sections</th><th class="cost-op"></th><th>Rate</th><th class="cost-rc">Replaced Courses</th><th class="cost-op"></th><th id="costNewTh">New cost</th></tr></thead>
             <tbody></tbody>
           </table>
           <table class="cost-ph">
