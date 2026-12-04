@@ -594,7 +594,8 @@
   /* the three section counts share one fixed width and are centered, so each - = x symbol sits the same distance from the number on either side */
   .cost-main th.cost-n,.cost-main td.cost-n{width:6.5em;min-width:6.5em;text-align:center;padding-left:0;padding-right:0;}
   .cost-main th.cost-op,.cost-main td.cost-op{width:1.5em;padding-left:0;padding-right:0;text-align:center;color:#6b7488;}
-  .cost-main td.cost-n + td.cost-op + td{padding-left:0;}
+  .cost-main .cost-money input{width:4.25em;padding:2px 4px;}   /* 4 digits plus a little room */
+  .cost-main td.cost-n .cost-unit{display:block;margin:0;}
   .cost-inl{display:inline-block;text-align:center;}
   .cost-sub{display:block;font-size:.75rem;font-weight:400;color:#6b7488;}
   .cost-money{display:inline-flex;align-items:center;gap:2px;}
@@ -1333,7 +1334,7 @@
           <p class="cost-intro">Adjust enrollment, section size, and instructor compensation to see projected new spending per fiscal year.</p>
           <div class="cost-top"><label for="cost-total"><b>Students per class year:</b></label> <input type="number" min="0" step="1" id="cost-total"> <button type="button" class="cost-flow" id="cohortFlowBtn">(<span class="cost-dt">avg incoming class year size =<br>avg # of students on WBL/year</span>)<span class="cost-q" aria-hidden="true">?</span></button></div>
           <table class="cost-main">
-            <thead><tr><th>Course</th><th>Credits</th><th>Students/yr</th><th class="cost-dn"></th><th>Section size</th><th class="cost-n">Sections/ year</th><th class="cost-op"></th><th class="cost-n">CEDS in‑load ($0)</th><th class="cost-op"></th><th class="cost-n">Stipended sections</th><th class="cost-op"></th><th>Rate</th><th class="cost-rc">Replaced Courses</th><th class="cost-op"></th><th id="costNewTh">New cost</th></tr></thead>
+            <thead><tr><th>Course</th><th>Credits</th><th>Students/yr</th><th class="cost-dn"></th><th>Section size</th><th class="cost-n">Sections/ year</th><th class="cost-op"></th><th class="cost-n">CEDS in‑load ($0)</th><th class="cost-op"></th><th class="cost-n">Stipended sections</th><th class="cost-op"></th><th class="cost-n">Rate</th><th class="cost-rc">Replaced Courses</th><th class="cost-op"></th><th id="costNewTh">New cost</th></tr></thead>
             <tbody></tbody>
           </table>
           <table class="cost-ph">
@@ -2079,7 +2080,7 @@ window.SITE = {
       tr.innerHTML = '<td class="cost-name">'+esc(c.label)+'</td><td>'+c.credits+'</td><td data-out="students"></td><td class="cost-dn"></td>'+
         '<td>'+input(c.size, c.key+" section size")+'</td><td class="cost-n" data-out="sections"></td>'+
         '<td class="cost-op">−</td><td class="cost-n">'+c.inLoad+'</td><td class="cost-op">=</td><td class="cost-n" data-out="stip"></td><td class="cost-op">×</td>'+
-        '<td><span class="cost-money">$'+input(c.rate, c.key+" rate per "+c.per)+'</span><span class="cost-unit">/'+c.per+'</span></td>'+
+        '<td class="cost-n"><span class="cost-money">'+input(c.rate, c.key+" rate per "+c.per)+'</span><span class="cost-unit">/'+c.per+'</span></td>'+
         '<td class="cost-rc">'+(c.replaces ? '<span class="tip" tabindex="0" data-tip="'+esc(c.replaces.courses.join("\n"))+'">−'+usd(c.replaces.amount)+'<span class="cost-q" aria-hidden="true">?</span></span>' : '')+'</td><td class="cost-op">=</td><td data-out="cost"></td>';
       tbody.appendChild(tr);
       var ins = tr.querySelectorAll("input");
@@ -2110,7 +2111,7 @@ window.SITE = {
         tr.innerHTML = '<td class="cost-name">'+esc(g.label)+'</td><td>'+g.credits+'</td>'+
           '<td>'+input(def, g.label+" students per year")+'</td><td class="cost-dn">'+defNote+'</td>'+
           '<td>'+input(Z.size, "0-credit section size")+'</td><td class="cost-n" data-out="sections"></td><td class="cost-op">−</td><td class="cost-n">--</td><td class="cost-op">=</td><td class="cost-n" data-out="stip"></td><td class="cost-op">×</td>'+
-          '<td><span class="cost-money">$'+input(Z.rate, "0-credit rate per section")+'</span><span class="cost-unit">/section</span></td><td class="cost-rc"></td><td class="cost-op">=</td><td data-out="cost"></td>';
+          '<td class="cost-n"><span class="cost-money">'+input(Z.rate, "0-credit rate per section")+'</span><span class="cost-unit">/section</span></td><td class="cost-rc"></td><td class="cost-op">=</td><td data-out="cost"></td>';
         var zi = tr.querySelectorAll("input");
         zero = {c:{inLoad:0}, tr:tr, size:zi[1], rate:zi[2], students:zi[0]};
       } else {
